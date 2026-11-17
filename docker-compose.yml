@@ -1,9 +1,6 @@
 services:
   octobot:
-    image: 
-drakkarsoftware/octobot
-:
-3.0.0-beta3
+    image: drakkarsoftware/octobot:3.0.0-beta3
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
