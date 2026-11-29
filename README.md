@@ -19,17 +19,17 @@ OctoBot 是一个可在自有 NAS 上运行的容器应用。
 
 镜像版本固定为 3.0.0-beta3，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
-## Docker 运行示例
+## Docker Compose 运行示例
 
 ```bash
-docker run -d --name octobot --restart unless-stopped -e TZ=Asia/Shanghai drakkarsoftware/octobot:3.0.0-beta3
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 部署使用节点接口 8000（重定向到 `/app`），并持久化 `/octobot/user`、`/octobot/tentacles`、`/octobot/logs`；TOS 映射为 10175。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- `./user`、`./tentacles`、`./logs` 分别持久化用户设置、扩展组件和日志。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 

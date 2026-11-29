@@ -4,3 +4,9 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10175:8000"
+    volumes:
+      - ./user:/octobot/user
+      - ./tentacles:/octobot/tentacles
+      - ./logs:/octobot/logs
